@@ -1,6 +1,8 @@
 # Modul W-Bus – prototip pe breadboard
 
 Aceeași schemă ca placa WB-1 (`hardware/`), cu piese cu terminale peste tot unde există.
+Pentru montajul definitiv pe placă cu găuri (pad-uri separate) vezi
+`hardware/perfboard/montaj-placa-cu-gauri.docx`: lista de componente, desenele fețelor și toate legăturile.
 Desenul breadboard-ului, gaură cu gaură, și pașii de montaj sunt în pagina
 „Breadboard modul W-Bus” (artifact) generată în aceeași sesiune.
 
