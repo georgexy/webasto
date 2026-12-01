@@ -29,7 +29,8 @@ Placa: 45 × 34 mm, 2 straturi, 1,6 mm.
    Setările: 2 straturi, FR-4, 1,6 mm, cupru 1 oz, dimensiunea se citește din fișier (45 × 34 mm).
 2. Pentru montaj: *PCB Assembly*, încarci `wbus-module-bom.csv` și `wbus-module-centroid.csv`.
    J1 (clemă cu șurub) și J2 (mufă mamă 1×6, pas 2,54 mm) sunt THT; J3 (UPDI) și găurile H1/H2 nu se populează.
-   În comentariile comenzii: „J2: insert a cut male pin into position 2 as polarising key”.
+   Cheia de la J2 e în BOM ca reperul K1 (montaj manual), cu instrucțiunile în coloana *Notes*:
+   nu e nevoie de observații separate la comandă.
 3. Verifică în oferta lor disponibilitatea pentru L9637D, LM2936MP-3.3, ATtiny1624-SSU și ESD1LIN24.
    La C4 (47 µF / 16 V, 5 × 5,4 mm) e acceptat orice producător.
 4. Rotațiile din fișierul de poziții pot avea alte convenții la unele capsule; PCBWay le verifică

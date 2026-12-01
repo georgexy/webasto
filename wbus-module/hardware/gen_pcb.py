@@ -199,6 +199,7 @@ def main():
     edge(board, x1, y1, x0, y1)
     edge(board, x0, y1, x0, y0)
     text(board, 123.0, 130.6, f"WB-1 rev {REV}", 1.0)
+    text(board, 144.25, 121.04, "K", 0.8)  # J2 position 2 = polarising key
 
     # Courtyard overlap / outline check
     problems = []

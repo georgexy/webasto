@@ -61,13 +61,31 @@ def main():
     with open(os.path.join(FAB, PROJECT + "-bom.csv"), "w", newline="") as out:
         w = csv.writer(out)
         w.writerow(["Item", "Qty", "Designator", "Manufacturer", "Mfg Part #",
-                    "Description/Value", "Package", "Type"])
+                    "Description/Value", "Package", "Type", "Notes"])
         for i, ((mpn, value, fp), refs) in enumerate(groups.items(), 1):
+            note = " ".join(NOTES[r] for r in refs if r in NOTES)
             w.writerow([i, len(refs), ",".join(refs), MAKERS.get(mpn, "any"), mpn,
-                        value, fp, "THT" if refs[0] in THT else "SMD"])
+                        value, fp, "THT" if refs[0] in THT else "SMD", note])
+        for j, row in enumerate(EXTRA, len(groups) + 1):
+            w.writerow([j, *row])
 
 
 THT = {"J1", "J2"}
+
+NOTES = {
+    "J2": "Polarised connector: position 2 must be blocked with key K1 (see item K1 at the end of this BOM). "
+          "Pad 2 has no connection.",
+}
+
+# Manual assembly items with no footprint of their own (not in the centroid file).
+# Qty, Designator, Manufacturer, Mfg Part #, Description, Package, Type, Notes
+EXTRA = [
+    (1, "K1", "any", "Male pin header 1x1, 2.54 mm, gold",
+     "Polarising key for J2", "Single male pin (cut from a 1x40 header)", "Manual",
+     "After soldering J2, insert this pin fully into J2 position 2 (second hole from the "
+     "square pad 1) and fix it with a drop of epoxy, so position 2 stays blocked. "
+     "Do not solder it to the board."),
+]
 MAKERS = {
     "1935187": "Phoenix Contact",
     "PPTC061LFBN-RC": "Sullins",

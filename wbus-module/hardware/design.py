@@ -19,7 +19,7 @@ PARTS = [
      "1935187", {"1": "VIN", "2": "GND", "3": "IN_SW", "4": "WBUS"},
      (30.48, 63.5), (105.5, 104.5, 270)),
     # Extension port: female 1x6, position 2 is a polarising key (blocked, no contact)
-    ("J2", "Connector_Generic:Conn_01x06", "EXT (2=cheie)",
+    ("J2", "Connector_Generic:Conn_01x06", "EXT (2=cheie/key)",
      "Connector_PinSocket_2.54mm:PinSocket_1x06_P2.54mm_Vertical",
      "PPTC061LFBN-RC", {"1": "VBAT", "3": "GND", "4": "EXT_TX", "5": "EXT_RX", "6": "EXT_WAKE"},
      (279.4, 101.6), (141.5, 118.5, 0)),
