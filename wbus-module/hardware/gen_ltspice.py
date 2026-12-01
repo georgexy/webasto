@@ -240,7 +240,7 @@ def main_sheet():
     s.part("L9637D", "U3", "L9637D", 320, 320,
            nets={"K": "WBUS", "LI": "GND", "VS": "VBAT", "GND": "GND",
                  "RX": "K_RX", "TX": "K_TX", "VCC": "KVCC"})
-    s.part("zener", "D3", "PESD1LIN", 208, 368, "R180", {"K": "WBUS", "A": "GND"})
+    s.part("zener", "D3", "ESD1LIN24", 208, 368, "R180", {"K": "WBUS", "A": "GND"})
     s.part("cap", "C3", "100n", 224, 224, nets={"A": "VBAT", "B": "GND"})
     s.part("cap", "C5", "100n", 432, 336, nets={"A": "KVCC", "B": "GND"})
     j4 = s.pin("J1", "4")

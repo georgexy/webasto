@@ -6,6 +6,7 @@ Run with the system Python that ships pcbnew:
 Without the jar the board is saved unrouted.
 """
 import os
+import re
 import subprocess
 import sys
 import pcbnew
@@ -15,7 +16,9 @@ FP_DIR = "/usr/share/kicad/footprints"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kicad")
 mm = pcbnew.FromMM
 
-POWER_NETS = {"VIN", "VIN_F", "VBAT", "GND"}
+# Supply path, also feeds the extension port (a GSM modem peaks near 2 A).
+# GND is carried by the copper pours on both layers.
+POWER_NETS = {"VIN", "VIN_F", "VBAT"}
 
 
 def netclasses(board):
@@ -54,13 +57,80 @@ def autoroute(board, jar):
     ses = os.path.join(OUT, PROJECT + ".ses")
     if not pcbnew.ExportSpecctraDSN(board, dsn):
         sys.exit("DSN export failed")
-    subprocess.run(["java", "-Djava.awt.headless=true", "-jar", jar,
+    # The exporter leaves the Power class empty; move the power nets into it.
+    text = open(dsn).read()
+    m = re.search(r"\(class kicad_default \"\"(.*?)\(circuit", text, re.S)
+    rest = [n for n in m.group(1).split() if n not in POWER_NETS]
+    text = text[:m.start(1)] + " " + " ".join(rest) + "\n      " + text[m.end(1):]
+    text = text.replace("(class Power\n", "(class Power " + " ".join(sorted(POWER_NETS)) + "\n", 1)
+    open(dsn, "w").write(text)
+    # Freerouting 1.9 always opens a window; xvfb-run gives it a virtual display.
+    subprocess.run(["xvfb-run", "-a", "java", "-jar", jar,
                     "-de", dsn, "-do", ses, "-mp", "40"],
-                   check=True, timeout=900)
-    if not pcbnew.ImportSpecctraSES(board, ses):
-        sys.exit("SES import failed")
+                   check=True, timeout=900, cwd=OUT)
+    # pcbnew.ImportSpecctraSES only works inside the KiCad GUI, so parse the
+    # session file here and add its wires and vias to the board.
+    added = import_ses(board, ses)
+    print(f"imported {added[0]} track segments and {added[1]} vias")
     os.remove(dsn)
     os.remove(ses)
+
+
+def sexpr(text):
+    tokens = re.findall(r'\(|\)|"[^"]*"|[^\s()]+', text)
+    stack = [[]]
+    for t in tokens:
+        if t == "(":
+            stack.append([])
+        elif t == ")":
+            done = stack.pop()
+            stack[-1].append(done)
+        else:
+            stack[-1].append(t.strip('"'))
+    return stack[0][0]
+
+
+def find(node, key):
+    return [c for c in node if isinstance(c, list) and c and c[0] == key]
+
+
+def import_ses(board, path):
+    ses = sexpr(open(path).read())
+    routes = find(ses, "routes")[0]
+    unit = 1e-4  # "resolution um 10": 0.1 um per unit, in mm
+    layers = {"F.Cu": pcbnew.F_Cu, "B.Cu": pcbnew.B_Cu}
+    vias = {}
+    for ps in find(find(routes, "library_out")[0], "padstack"):
+        m = re.match(r"Via\[0-1\]_(\d+):(\d+)_um", ps[1])
+        vias[ps[1]] = (int(m.group(1)) / 1000, int(m.group(2)) / 1000)
+    pt = lambda x, y: pcbnew.VECTOR2I(mm(float(x) * unit), mm(-float(y) * unit))
+    tracks = nvias = 0
+    for net in find(find(routes, "network_out")[0], "net"):
+        code = board.FindNet(net[1]).GetNetCode()
+        for wire in find(net, "wire"):
+            path_ = find(wire, "path")[0]
+            layer, width, coords = path_[1], float(path_[2]) * unit, path_[3:]
+            xy = list(zip(coords[0::2], coords[1::2]))
+            for a, b in zip(xy, xy[1:]):
+                t = pcbnew.PCB_TRACK(board)
+                t.SetStart(pt(*a))
+                t.SetEnd(pt(*b))
+                t.SetWidth(mm(width))
+                t.SetLayer(layers[layer])
+                t.SetNetCode(code)
+                board.Add(t)
+                tracks += 1
+        for v in find(net, "via"):
+            dia, drill = vias[v[1]]
+            via = pcbnew.PCB_VIA(board)
+            via.SetPosition(pt(v[2], v[3]))
+            via.SetWidth(mm(dia))
+            via.SetDrill(mm(drill))
+            via.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+            via.SetNetCode(code)
+            board.Add(via)
+            nvias += 1
+    return tracks, nvias
 
 
 def edge(board, x1, y1, x2, y2):
@@ -110,6 +180,8 @@ def main():
         fp.SetOrientationDegrees(rot)
         if ref.startswith("H"):
             fp.Reference().SetVisible(False)
+        fp.Reference().SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8)))
+        fp.Reference().SetTextThickness(mm(0.15))
         board.Add(fp)
         for pad in fp.Pads():
             n = pins.get(pad.GetNumber())

@@ -34,12 +34,13 @@ def main():
     raw = os.path.join(FAB, "pos-raw.csv")
     cli("pcb", "export", "pos", "-o", raw, "--format", "csv", "--units", "mm", "--side", "both", PCB)
 
-    with zipfile.ZipFile(os.path.join(FAB, PROJECT + "-gerber-NERUTAT-doar-cotatie.zip"), "w", zipfile.ZIP_DEFLATED) as z:
+    with zipfile.ZipFile(os.path.join(FAB, PROJECT + "-gerber.zip"), "w", zipfile.ZIP_DEFLATED) as z:
         for name in sorted(os.listdir(GERBER)):
             z.write(os.path.join(GERBER, name), name)
 
-    # JLCPCB CPL: Designator, Mid X, Mid Y, Layer, Rotation
-    with open(raw) as f, open(os.path.join(FAB, PROJECT + "-cpl.csv"), "w", newline="") as out:
+    # Centroid / pick-and-place (accepted by PCBWay and JLCPCB):
+    # Designator, Mid X, Mid Y, Layer, Rotation
+    with open(raw) as f, open(os.path.join(FAB, PROJECT + "-centroid.csv"), "w", newline="") as out:
         w = csv.writer(out)
         w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
         for row in csv.DictReader(f):
@@ -49,7 +50,8 @@ def main():
                         row["Side"].capitalize(), f'{float(row["Rot"]):.0f}'])
     os.remove(raw)
 
-    # JLCPCB BOM: Comment, Designator, Footprint, LCSC Part #
+    # PCBWay assembly BOM: Item, Qty, Designator, Manufacturer, Mfg Part #,
+    # Description/Value, Package, Type
     groups = OrderedDict()
     for ref, _lib, value, footprint, mpn, _nets, _sch, _pcb in PARTS:
         if ref in NOT_POPULATED:
@@ -58,9 +60,31 @@ def main():
         groups.setdefault(key, []).append(ref)
     with open(os.path.join(FAB, PROJECT + "-bom.csv"), "w", newline="") as out:
         w = csv.writer(out)
-        w.writerow(["Comment", "Designator", "Footprint", "LCSC Part #", "Value"])
-        for (mpn, value, fp), refs in groups.items():
-            w.writerow([mpn, ",".join(refs), fp, "", value])
+        w.writerow(["Item", "Qty", "Designator", "Manufacturer", "Mfg Part #",
+                    "Description/Value", "Package", "Type"])
+        for i, ((mpn, value, fp), refs) in enumerate(groups.items(), 1):
+            w.writerow([i, len(refs), ",".join(refs), MAKERS.get(mpn, "any"), mpn,
+                        value, fp, "THT" if refs[0] in THT else "SMD"])
+
+
+THT = {"J1", "J2"}
+MAKERS = {
+    "1935187": "Phoenix Contact",
+    "B5B-PH-K-S": "JST",
+    "MF-MSMF150-2": "Bourns",
+    "SMBJ24A": "Littelfuse",
+    "SS34": "onsemi",
+    "CL21B104KBCNNNC": "Samsung Electro-Mechanics",
+    "LM2936MP-3.3/NOPB": "Texas Instruments",
+    "ATTINY1624-SSU": "Microchip",
+    "L9637D013TR": "STMicroelectronics",
+    "ESD1LIN24DYFRQ1": "Texas Instruments",
+    "0805W8F4702T5E": "UNI-ROYAL",
+    "0805W8F1003T5E": "UNI-ROYAL",
+    "0805W8F1001T5E": "UNI-ROYAL",
+    "BC847B": "Nexperia",
+    "KT-0805R": "KENTO",
+}
 
 
 if __name__ == "__main__":

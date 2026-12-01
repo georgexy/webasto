@@ -3,3 +3,5 @@
 /build-mega
 /build-mega2560
 __pycache__/
+wbus-module/hardware/logs/
+wbus-module/hardware/kicad/logs/

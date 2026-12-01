@@ -68,8 +68,8 @@ PARTS = [
     ("C5", "Device:C", "100n 50V",
      "Capacitor_SMD:C_0805_2012Metric", "CL21B104KBCNNNC",
      {"1": "KVCC", "2": "GND"}, (152.4, 106.68), (116.0, 124.8, 0)),
-    ("D3", "Device:D_TVS", "PESD1LIN",
-     "Diode_SMD:D_SOD-323", "PESD1LIN,115",
+    ("D3", "Device:D_TVS", "ESD1LIN24",
+     "Diode_SMD:D_SOD-323", "ESD1LIN24DYFRQ1",
      {"1": "WBUS", "2": "GND"}, (86.36, 121.92), (111.0, 128.6, 0)),
     # Switch input: NPN level shifter (works from ~4 V to 30 V on IN)
     ("R1", "Device:R", "47k",
