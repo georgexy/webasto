@@ -28,7 +28,7 @@ Placa: 45 × 32 mm, 2 straturi, 1,6 mm.
 1. Pe pcbway.com: *PCB Instant Quote* → *Quick-order PCB* → încarci `wbus-module-gerber.zip`.
    Setările: 2 straturi, FR-4, 1,6 mm, cupru 1 oz, dimensiunea se citește din fișier (45 × 32 mm).
 2. Pentru montaj: *PCB Assembly*, încarci `wbus-module-bom.csv` și `wbus-module-centroid.csv`.
-   J1 (clemă cu șurub) și J2 (JST) sunt THT; J3 (UPDI) și găurile H1/H2 nu se populează.
+   J1 (clemă cu șurub) și J2 (mufă mamă 1×5, pas 2,54 mm) sunt THT; J3 (UPDI) și găurile H1/H2 nu se populează.
 3. Verifică în oferta lor disponibilitatea pentru L9637D, LM2936MP-3.3, ATtiny1624-SSU și ESD1LIN24.
    La C4 (47 µF / 16 V, 5 × 5,4 mm) e acceptat orice producător.
 4. Rotațiile din fișierul de poziții pot avea alte convenții la unele capsule; PCBWay le verifică
@@ -55,6 +55,22 @@ python3 gen_ltspice.py                          # schemele LTspice (+ simboluril
 ```
 
 Fără argumentul `freerouting.jar`, placa se generează nerutată.
+
+## Portul de extensie J2
+
+Mufă mamă 1×5, pas 2,54 mm (Sullins PPTC051LFBN-RC). Plăcile de extensie au pini tată și se înfig direct.
+Pinul 1 e marcat cu pad pătrat.
+
+| Pin | Semnal |
+|---|---|
+| 1 | VBAT (12 V protejat, până la ~2 A) |
+| 2 | GND |
+| 3 | TX (modul → extensie, 3,3 V, prin 1 kΩ) |
+| 4 | RX (extensie → modul, 3,3 V, prin 1 kΩ) |
+| 5 | WAKE (3,3 V, prin 1 kΩ) |
+
+O mufă pe un singur rând se poate înfige și invers; așa, cei 12 V ar ajunge pe WAKE.
+Plăcile de extensie trebuie să aibă o cheie mecanică sau o distanțieră care să permită o singură poziție.
 
 ## Alocarea pinilor ATtiny1624
 

@@ -187,6 +187,10 @@ def main():
             n = pins.get(pad.GetNumber())
             if n:
                 pad.SetNet(net(n))
+            # Connector ground pins carry the extension's return current:
+            # tie them solidly to the GND pours instead of thermal spokes.
+            if n == "GND" and ref in ("J1", "J2"):
+                pad.SetZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
         fps[ref] = fp
 
     x0, y0, x1, y1 = BOARD_X, BOARD_Y, BOARD_X + BOARD_W, BOARD_Y + BOARD_H
