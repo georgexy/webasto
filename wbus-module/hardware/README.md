@@ -1,7 +1,7 @@
 # Modul W-Bus WB-1 – proiect KiCad
 
 Proiect KiCad 7 pentru modulul W-Bus (Thermo Top V, TT Evo, TT Vevo).
-Placa: 45 × 32 mm, 2 straturi, 1,6 mm.
+Placa: 45 × 34 mm, 2 straturi, 1,6 mm.
 
 ## Stare
 
@@ -26,9 +26,10 @@ Placa: 45 × 32 mm, 2 straturi, 1,6 mm.
 ## Comandă la PCBWay
 
 1. Pe pcbway.com: *PCB Instant Quote* → *Quick-order PCB* → încarci `wbus-module-gerber.zip`.
-   Setările: 2 straturi, FR-4, 1,6 mm, cupru 1 oz, dimensiunea se citește din fișier (45 × 32 mm).
+   Setările: 2 straturi, FR-4, 1,6 mm, cupru 1 oz, dimensiunea se citește din fișier (45 × 34 mm).
 2. Pentru montaj: *PCB Assembly*, încarci `wbus-module-bom.csv` și `wbus-module-centroid.csv`.
-   J1 (clemă cu șurub) și J2 (mufă mamă 1×5, pas 2,54 mm) sunt THT; J3 (UPDI) și găurile H1/H2 nu se populează.
+   J1 (clemă cu șurub) și J2 (mufă mamă 1×6, pas 2,54 mm) sunt THT; J3 (UPDI) și găurile H1/H2 nu se populează.
+   În comentariile comenzii: „J2: insert a cut male pin into position 2 as polarising key”.
 3. Verifică în oferta lor disponibilitatea pentru L9637D, LM2936MP-3.3, ATtiny1624-SSU și ESD1LIN24.
    La C4 (47 µF / 16 V, 5 × 5,4 mm) e acceptat orice producător.
 4. Rotațiile din fișierul de poziții pot avea alte convenții la unele capsule; PCBWay le verifică
@@ -58,19 +59,19 @@ Fără argumentul `freerouting.jar`, placa se generează nerutată.
 
 ## Portul de extensie J2
 
-Mufă mamă 1×5, pas 2,54 mm (Sullins PPTC051LFBN-RC). Plăcile de extensie au pini tată și se înfig direct.
+Mufă mamă 1×6, pas 2,54 mm (Sullins PPTC061LFBN-RC). Plăcile de extensie au pini tată și se înfig direct.
+Poziția 2 e **cheie**: în mufă se introduce un pin tată scurt (tăiat dintr-o baretă) și se fixează cu adeziv,
+iar pe placa de extensie pinul 2 lipsește. Placa de extensie nu poate fi înfiptă invers sau decalată.
 Pinul 1 e marcat cu pad pătrat.
 
 | Pin | Semnal |
 |---|---|
 | 1 | VBAT (12 V protejat, până la ~2 A) |
-| 2 | GND |
-| 3 | TX (modul → extensie, 3,3 V, prin 1 kΩ) |
-| 4 | RX (extensie → modul, 3,3 V, prin 1 kΩ) |
-| 5 | WAKE (3,3 V, prin 1 kΩ) |
-
-O mufă pe un singur rând se poate înfige și invers; așa, cei 12 V ar ajunge pe WAKE.
-Plăcile de extensie trebuie să aibă o cheie mecanică sau o distanțieră care să permită o singură poziție.
+| 2 | cheie (fără contact) |
+| 3 | GND |
+| 4 | TX (modul → extensie, 3,3 V, prin 1 kΩ) |
+| 5 | RX (extensie → modul, 3,3 V, prin 1 kΩ) |
+| 6 | WAKE (3,3 V, prin 1 kΩ) |
 
 ## Alocarea pinilor ATtiny1624
 

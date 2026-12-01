@@ -70,7 +70,7 @@ def main():
 THT = {"J1", "J2"}
 MAKERS = {
     "1935187": "Phoenix Contact",
-    "PPTC051LFBN-RC": "Sullins",
+    "PPTC061LFBN-RC": "Sullins",
     "MF-MSMF150-2": "Bourns",
     "SMBJ24A": "Littelfuse",
     "SS34": "onsemi",

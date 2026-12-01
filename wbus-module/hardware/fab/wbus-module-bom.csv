@@ -1,6 +1,6 @@
 Item,Qty,Designator,Manufacturer,Mfg Part #,Description/Value,Package,Type
 1,1,J1,Phoenix Contact,1935187,+12V/GND/IN/WBUS,"TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal",THT
-2,1,J2,Sullins,PPTC051LFBN-RC,EXT,PinSocket_1x05_P2.54mm_Vertical,THT
+2,1,J2,Sullins,PPTC061LFBN-RC,EXT (2=cheie),PinSocket_1x06_P2.54mm_Vertical,THT
 3,1,F1,Bourns,MF-MSMF150-2,1.5A hold,Fuse_1812_4532Metric,SMD
 4,1,D2,Littelfuse,SMBJ24A,SMBJ24A,D_SMB,SMD
 5,1,D1,onsemi,SS34,SS34,D_SMA,SMD

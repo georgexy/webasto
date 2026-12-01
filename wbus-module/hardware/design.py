@@ -9,7 +9,7 @@ TITLE = "Modul W-Bus WB-1"
 REV = "A"
 
 BOARD_X, BOARD_Y = 100.0, 100.0
-BOARD_W, BOARD_H = 45.0, 32.0
+BOARD_W, BOARD_H = 45.0, 34.0
 
 # ref, lib_id, value, footprint, mpn, {pin: net}, schematic (x, y), pcb (x, y, rot)
 PARTS = [
@@ -18,10 +18,11 @@ PARTS = [
      "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal",
      "1935187", {"1": "VIN", "2": "GND", "3": "IN_SW", "4": "WBUS"},
      (30.48, 63.5), (105.5, 104.5, 270)),
-    ("J2", "Connector_Generic:Conn_01x05", "EXT",
-     "Connector_PinSocket_2.54mm:PinSocket_1x05_P2.54mm_Vertical",
-     "PPTC051LFBN-RC", {"1": "VBAT", "2": "GND", "3": "EXT_TX", "4": "EXT_RX", "5": "EXT_WAKE"},
-     (279.4, 101.6), (141.5, 119.5, 0)),
+    # Extension port: female 1x6, position 2 is a polarising key (blocked, no contact)
+    ("J2", "Connector_Generic:Conn_01x06", "EXT (2=cheie)",
+     "Connector_PinSocket_2.54mm:PinSocket_1x06_P2.54mm_Vertical",
+     "PPTC061LFBN-RC", {"1": "VBAT", "3": "GND", "4": "EXT_TX", "5": "EXT_RX", "6": "EXT_WAKE"},
+     (279.4, 101.6), (141.5, 118.5, 0)),
     ("J3", "Connector_Generic:Conn_01x03", "UPDI",
      "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
      "DNP", {"1": "GND", "2": "UPDI", "3": "+3V3"},

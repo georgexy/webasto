@@ -44,9 +44,9 @@ CUSTOM = {
         ("IN", -48, 0, "LEFT"), ("OUT", 48, 0, "RIGHT"), ("GND", 0, 32, "BOTTOM")]),
     "CONN4": ((-64, -16, 0, 112), [
         ("1", 0, 0, "RIGHT"), ("2", 0, 32, "RIGHT"), ("3", 0, 64, "RIGHT"), ("4", 0, 96, "RIGHT")]),
-    "CONN5": ((0, -16, 64, 144), [
+    "CONN6": ((0, -16, 64, 176), [
         ("1", 0, 0, "LEFT"), ("2", 0, 32, "LEFT"), ("3", 0, 64, "LEFT"), ("4", 0, 96, "LEFT"),
-        ("5", 0, 128, "LEFT")]),
+        ("5", 0, 128, "LEFT"), ("6", 0, 160, "LEFT")]),
     "CONN3": ((0, -16, 64, 80), [
         ("1", 0, 0, "LEFT"), ("2", 0, 32, "LEFT"), ("3", 0, 64, "LEFT")]),
 }
@@ -283,15 +283,18 @@ def main_sheet():
     s.wire(s.pin("U1", "PA5"), s.pin("R4", "B"))
     s.wire(s.pin("R4", "A"), s.pin("D4", "A"))
     s.flag(s.pin("D4", "K"), "GND")
-    s.part("CONN5", "J2", "EXT", 1024, 176,
-           nets={"1": "VBAT", "2": "GND", "3": "EXT_TX", "4": "EXT_RX", "5": "EXT_WAKE"})
-    for i, (r, mcu, ext, pin) in enumerate((("R5", "PA1", "EXT_TX", "3"), ("R6", "PA2", "EXT_RX", "4"),
-                                             ("R7", "PA3", "EXT_WAKE", "5"))):
+    # J2 pin 2 is the polarising key: no contact, blocked in the socket.
+    s.part("CONN6", "J2", "EXT", 1024, 144,
+           nets={"1": "VBAT", "3": "GND", "4": "EXT_TX", "5": "EXT_RX", "6": "EXT_WAKE"})
+    for i, (r, mcu, ext, pin) in enumerate((("R5", "PA1", "EXT_TX", "4"), ("R6", "PA2", "EXT_RX", "5"),
+                                             ("R7", "PA3", "EXT_WAKE", "6"))):
         s.part("res", r, "1k", 928, 224 + 32 * i, "R90", {"B": ext + "_MCU", "A": ext})
         s.wire(s.pin("U1", mcu), s.pin(r, "B"))
         s.wire(s.pin(r, "A"), s.pin("J2", pin))
     s.flag(s.pin("J2", "1"), "VBAT")
-    s.flag(s.pin("J2", "2"), "GND")
+    s.flag(s.pin("J2", "3"), "GND")
+    j2k = s.pin("J2", "2")
+    s.text(j2k[0] + 80, j2k[1] + 8, "2 = cheie")
     s.part("CONN3", "J3", "UPDI", 1024, 400, nets={"1": "GND", "2": "UPDI", "3": "+3V3"})
     up = s.pin("U1", "PA0/UPDI")
     s.wire(up, (848, up[1]), (848, 432), s.pin("J3", "2"))
