@@ -1,64 +1,55 @@
-# Modul W-Bus – lista de piese pentru prototip
+# Modul W-Bus – prototip pe breadboard
 
-Prototip pe breadboard, pentru validarea comunicației W-Bus cu încălzitorul real
-(Thermo Top V, TT Evo, TT Vevo), înainte de proiectarea PCB-ului.
+Aceeași schemă ca placa WB-1 (`hardware/`), cu piese cu terminale peste tot unde există.
+Desenul breadboard-ului, gaură cu gaură, și pașii de montaj sunt în pagina
+„Breadboard modul W-Bus” (artifact) generată în aceeași sesiune.
 
-## A. Componentele circuitului
+## Lista de componente
 
-| Buc. | Componentă | Cod de comandă | Capsulă |
+| Ref. | Buc. | Componentă | Capsulă |
 |---|---|---|---|
-| 2 | Microcontroler | ATTINY1624-SSU | SOIC-14 |
-| 2 | Transceiver W-Bus (K-line) | L9637D (sau E-L9637D) | SO-8 |
-| 2 | Regulator 3,3 V | LM2936Z-3.3/NOPB | TO-92 |
-| 2 | Diodă polaritate inversă | 1N5819 | DO-41 |
-| 2 | TVS vârfuri de tensiune | P6KE24A | DO-15 |
-| 2 | Tranzistor NPN pentru intrarea comutatorului | BC547B | TO-92 |
-| 10 | Condensator ceramic | 100 nF / 50 V | THT |
-| 4 | Condensator electrolitic | 47 µF / 50 V | THT |
-| 1 | Kit rezistențe 1/4 W | conține 1 kΩ, 4,7 kΩ, 47 kΩ, 100 kΩ | THT |
-| 2 | LED roșu | 3 mm | THT |
-| 1 | Bornă cu șurub, 4 poli | pas 5 mm | THT |
-| 1 | Comutator basculant | – | – |
-| 1 | Suport siguranță auto + siguranțe 1 A | – | – |
+| U1 | 1 | ATtiny1624-SSU + adaptor SOIC-14 → DIP-14 | SOIC-14 (doar SMD) |
+| U3 | 1 | L9637D + adaptor SO-8 → DIP-8 | SO-8 (doar SMD) |
+| U2 | 1 | LM2936Z-3.3/NOPB | TO-92 |
+| Q1 | 1 | BC547B | TO-92 |
+| D1 | 1 | 1N5819 | DO-41 |
+| D2 | 1 | P6KE24A (unidirecțional) | DO-15 |
+| D3 | 1 | P6KE24CA (bidirecțional) | DO-15 |
+| D4 | 1 | LED roșu 3 mm | THT |
+| R1 | 1 | 47 kΩ, 1/4 W | THT |
+| R2, R3 | 2 | 100 kΩ, 1/4 W | THT |
+| R4–R7 | 4 | 1 kΩ, 1/4 W | THT |
+| – | 1 | 4,7 kΩ, 1/4 W (programatorul UPDI) | THT |
+| C1, C2, C3, C5, C6 | 5 | 100 nF ceramic, 50 V | THT |
+| C4 | 1 | 47 µF electrolitic, 16 V sau mai mult | THT |
+| J2 | 1 | Baretă mamă 1×6, 2,54 mm | THT |
+| J3 | 1 | Baretă tată 1×3, 2,54 mm | THT |
+| – | 1 | Comutator basculant | – |
+| – | 1 | Suport siguranță auto pe fir + siguranță 1 A | – |
+| – | 1 | Breadboard 830 găuri + fire de legătură | – |
+| – | 1 | Adaptor USB-serial 3,3 V (CH340 sau CP2102) | – |
 
-## B. Adaptoare și montaj
+Față de placa WB-1: siguranța resetabilă F1 e înlocuită cu suportul de siguranță pe firul
+sursei, iar ESD1LIN24 (doar SMD) cu P6KE24CA cu terminale.
 
-| Buc. | Ce |
-|---|---|
-| 3 | Adaptor SOIC-14 → DIP |
-| 3 | Adaptor SO-8 → DIP |
-| 1 | Breadboard mare + fire de legătură |
-| 1 | Barete de pini tată |
+## Ordinea de test
 
-## C. Programare și măsurători
-
-| Buc. | Ce |
-|---|---|
-| 2 | Adaptor USB-serial 3,3 V (CH340 sau CP2102) |
-| 1 | Analizor logic USB, 8 canale, 24 MHz |
-| 1 | Multimetru cu scală de µA |
-
-## D. Banc de test
-
-- Sursă 12 V de minimum 10 A (sau baterie auto + încărcător)
-- Încălzitorul cu cablajul lui, rezervor de motorină, pompa dozatoare
-- Circuit de lichid cu pompa de circulație (Thermo Top nu pornește fără lichid)
-- Evacuare dusă afară, stingător
-
-## De unde
-
-- TME (tme.eu): A
-- Optimus Digital (optimusdigital.ro): B, C
-- AliExpress: adaptoarele SOIC/SO-8 și analizorul logic, mai ieftin dar mai lent
+1. Doar alimentarea (D1, D2, C1, U2, C4), fără adaptoare. Sursă 12 V, limită 100 mA.
+2. Măsori: șina de 12 V ≈ 11,7 V, șina de 3,3 V = 3,3 V. Dacă pe șina de 3,3 V sunt ~11 V,
+   U2 e întors (cu fața plată spre tine, pinii sunt OUT – GND – IN de la stânga la dreapta).
+3. Cu sursa oprită montezi U1, U3 și restul.
+4. Programare prin J3 (UPDI): adaptorul USB-serial de 3,3 V cu GND la GND, RX direct la UPDI,
+   TX prin 4,7 kΩ la UPDI.
+5. Încălzitorul la final: W-Bus la pinul 2, masă comună, evacuarea dusă afară.
 
 ## Verificat în fișele tehnice
 
 - **ATtiny1624-SSU** (Microchip): 2 USART hardware, programare UPDI, SOIC-14.
-- **L9637** (ST, Doc ID 1765 Rev 8):
-  - VCC 3–7 V, deci funcționează cu logică de 3,3 V. TX acceptă HIGH de la 2,5 V; RX dă HIGH la nivelul VCC.
-  - Nu are limită de timp pe TX, deci impulsul de trezire W-Bus de 50 ms trece.
-  - Consumă ~120 µA din baterie în repaus (ISOFF). Sub 1 µA dacă VCC e tăiat (ISSB), așa că VCC-ul lui se alimentează dintr-un pin al microcontrolerului.
-  - Nu are rezistență de pull-up pe linia K. Pull-up-ul e în încălzitor.
-- **LM2936Z-3.3/NOPB** (TI, SNOSC48O): în producție, TO-92. Consum în gol 15 µA tipic, maximum 20 µA. Cere cel puțin 22 µF la ieșire, cu ESR între 0,3 și 8 Ω; electroliticul de 47 µF se încadrează.
-- **Intrarea comutatorului**: tranzistor NPN (BC547B la prototip, BC847B pe placă), cu 47 kΩ în bază și 100 kΩ bază–emitor, plus 100 kΩ pull-up la 3,3 V. Un simplu divizor nu putea acoperi tot intervalul 9–30 V: la 9 V nu atingea pragul HIGH al ATtiny la 3,3 V (0,7 × VDD), iar la tensiuni mari ar fi injectat curent în linia de 3,3 V prin diodele de limitare.
-- **TJA1021 / transceivere LIN**: eliminate. Au limită de timp pe TX (la TLIN1021A de la TI: 20–50–80 ms), care poate tăia impulsul de trezire de 50 ms. Fișa NXP pentru TJA1021 nu s-a putut descărca.
+- **L9637** (ST, Doc ID 1765 Rev 8): VCC 3–7 V (merge la 3,3 V), TX acceptă HIGH de la 2,5 V,
+  fără limită de timp pe TX (trece impulsul de trezire W-Bus de 50 ms). ~120 µA din baterie în
+  repaus, sub 1 µA cu VCC tăiat: de aceea VCC-ul lui vine din pinul PA6 al microcontrolerului.
+- **LM2936Z-3.3/NOPB** (TI, SNOSC48O): TO-92, 15–20 µA în gol; cere minimum 22 µF la ieșire,
+  ESR 0,3–8 Ω (electroliticul de 47 µF se încadrează).
+- **Intrarea comutatorului**: tranzistor NPN, 47 kΩ în bază, 100 kΩ bază–emitor, 100 kΩ pull-up.
+  Simulat cu ngspice: ieșirea coboară la ~0,03 V de la 3 V la 30 V pe intrare.
+- **Transceivere LIN (TJA1021, TLIN1021A)**: eliminate, taie transmisia după 20–80 ms.
