@@ -21,6 +21,8 @@ Placa: 45 × 32 mm, 2 straturi, 1,6 mm.
 | `fab/wbus-module-gerber-NERUTAT-doar-cotatie.zip` | Gerber + găuri, pentru cotația JLCPCB |
 | `fab/wbus-module-bom.csv` | Lista de componente în formatul JLCPCB |
 | `fab/wbus-module-cpl.csv` | Pozițiile componentelor în formatul JLCPCB |
+| `ltspice/wbus-module.asc` | Schema în LTspice, cu fire (de citit; U1 și U3 nu au model SPICE) |
+| `ltspice/intrare-comutator.asc` | Simularea intrării comutatorului în LTspice |
 
 ## Cotație la JLCPCB
 
@@ -39,6 +41,7 @@ Toate fișierele se generează din `design.py` (componente, conexiuni, poziții)
 python3 gen_sch.py           # schema
 /usr/bin/python3 gen_pcb.py  # placa (are nevoie de modulul pcbnew din KiCad 7)
 python3 gen_fab.py           # Gerber, BOM, CPL, PDF-uri
+python3 gen_ltspice.py       # schemele LTspice (+ simbolurile .asy)
 ```
 
 `gen_pcb.py` poate rula și rutarea automată cu Freerouting: `/usr/bin/python3 gen_pcb.py freerouting.jar`.
